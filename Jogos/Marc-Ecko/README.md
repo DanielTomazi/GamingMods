@@ -2,7 +2,7 @@
 
 ## Sobre o jogo
 
-<img src="Imagens/capa.jpg" width="260" alt="Capa de Marc Ecko's Getting Up para PS2">
+<img src="https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21032.jpg" width="260" alt="Capa de Marc Ecko's Getting Up para PS2">
 
 **Marc Ecko's Getting Up: Contents Under Pressure** é um jogo de ação e aventura da The Collective, publicado pela Atari em fevereiro de 2006 para PlayStation 2, Xbox e PC.
 
@@ -12,11 +12,11 @@ Você é Trane, um jovem grafiteiro que quer deixar seu nome por toda a cidade d
 
 | Grafite no trem | Escalada |
 |---|---|
-| ![Trane grafitando um vagão](Imagens/grafite-no-trem.jpg) | ![Trane pendurado em um prédio](Imagens/escalada.jpg) |
+| ![Trane grafitando um vagão](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/260190/ss_011ceae09439ee126c8ebb394a1e80d92317e2c5.1920x1080.jpg) | ![Trane pendurado em um prédio](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/260190/ss_fe10640f9c354aaebc80ee87dd7a11e0446761dc.1920x1080.jpg) |
 
 | Combate | Furtividade |
 |---|---|
-| ![Trane lutando na chuva](Imagens/combate.jpg) | ![Trane escondido de um guarda](Imagens/furtividade.jpg) |
+| ![Trane lutando na chuva](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/260190/ss_3e5ae1c140a902ec9bbd60e168a05e6c07b0ffe7.1920x1080.jpg) | ![Trane escondido de um guarda](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/260190/ss_5a74e7ee7ee753810dbae948179d93225741d6ed.1920x1080.jpg) |
 
 ## Mods
 

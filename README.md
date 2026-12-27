@@ -15,8 +15,7 @@ Este repositório reúne mods para vários jogos. Cada mod vem com os arquivos n
 ```text
 Jogos/
 └── Nome-do-Jogo/
-    ├── README.md            descrição do jogo e lista de mods
-    ├── Imagens/             imagens do jogo original
+    ├── README.md            descrição e imagens do jogo, com a lista de mods
     └── Mods/
         └── Mod-Nome/
             ├── Instrucoes.md    o que o mod faz e como instalar

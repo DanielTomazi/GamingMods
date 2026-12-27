@@ -1,6 +1,6 @@
 # Bully
 
-<img src="Imagens/capa.jpg" width="260" alt="Capa de Bully para PS2">
+<img src="https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21269.jpg" width="260" alt="Capa de Bully para PS2">
 
 ## Sobre o jogo
 
@@ -12,11 +12,11 @@ Você é Jimmy Hopkins, um adolescente problemático deixado no internato Bullwo
 
 | Bullworth Academy | Aula de química |
 |---|---|
-| ![Jimmy em frente à Bullworth Academy](Imagens/bullworth.jpg) | ![Jimmy na aula de química](Imagens/aula-de-quimica.jpg) |
+| ![Jimmy em frente à Bullworth Academy](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12200/0000006056.1920x1080.jpg) | ![Jimmy na aula de química](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12200/0000006055.1920x1080.jpg) |
 
 | Corredor da escola | Parque de diversões |
 |---|---|
-| ![Monitor no corredor enquanto Jimmy se esconde em um armário](Imagens/corredor.jpg) | ![Jimmy em uma barraca de tiro no parque](Imagens/parque.jpg) |
+| ![Monitor no corredor enquanto Jimmy se esconde em um armário](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12200/0000006059.1920x1080.jpg) | ![Jimmy em uma barraca de tiro no parque](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12200/0000006051.1920x1080.jpg) |
 
 As telas são da versão *Scholarship Edition*, com gráficos melhores que os do PS2.
 
