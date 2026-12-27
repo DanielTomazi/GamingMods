@@ -1,30 +1,30 @@
 # Mods de Jogos
 
-Mods para vários jogos, com os arquivos, o passo a passo de instalação e imagens de cada um.
+Este repositório reúne mods para vários jogos. Cada mod vem com os arquivos necessários, as instruções para colocá-lo no jogo e imagens de como ele fica.
 
 ## Jogos
 
 | Jogo | Plataforma | Mods |
 |---|---|---|
-| [Marc Ecko's Getting Up](Jogos/Marc-Ecko/README.md) | PS2 | [Novos Grafites](Jogos/Marc-Ecko/Novos-Grafites/README.md) |
-| [Bully](Jogos/Bully/README.md) | a definir | em breve |
-| [Yu-Gi-Oh!](Jogos/Yu-Gi-Oh/README.md) | a definir | em breve |
+| [Marc Ecko's Getting Up](Jogos/Marc-Ecko/README.md) | PS2 | Novos Grafites |
+| [Bully](Jogos/Bully/README.md) | PS2 | em breve |
+| [Yu-Gi-Oh!](Jogos/Yu-Gi-Oh/README.md) | PS2 | em breve |
 
-![Grafite Copacabana pintado em uma parede do jogo](Jogos/Marc-Ecko/Novos-Grafites/Galeria/no-jogo/copacabana.jpg)
+## O que tem em cada pasta
 
-## Como o repositório é organizado
+Cada jogo tem a sua pasta dentro de [Jogos](Jogos), com:
 
-```text
-Jogos/
-└── Nome-do-Jogo/
-    └── Nome-do-Mod/
-        ├── README.md      resumo do mod
-        ├── Arquivos/      o que é preciso para instalar
-        ├── Instrucoes/    passo a passo e problemas comuns
-        └── Galeria/       imagens e descrição do mod no jogo
-```
+| Item | O que tem |
+|---|---|
+| `README.md` | Descrição e imagens do jogo, o que o mod muda e como instalar |
+| `Arquivos/` | Os arquivos do mod |
+| `Galeria/` | Imagens do jogo e do mod |
 
-Para baixar, clique em **Code > Download ZIP** no topo desta página e extraia tudo.
+## Como usar
+
+1. Escolha um jogo na tabela acima e abra a página dele.
+2. No topo da página inicial do repositório, clique em **Code > Download ZIP** e extraia tudo.
+3. Siga a parte **Como colocar o mod no jogo**, na página do jogo.
 
 ## Este repositório não contém jogos
 
