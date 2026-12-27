@@ -1,0 +1,4 @@
+numpy
+pillow
+xxhash
+opencv-python-headless
