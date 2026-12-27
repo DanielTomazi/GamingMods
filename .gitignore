@@ -1,0 +1,17 @@
+# Jogos nunca devem ser enviados
+*.iso
+*.bin
+*.cue
+*.chd
+*.cso
+*.gz
+*.parcial
+# Saves e estados de emulador
+*.p2s
+*.ps2
+# Python e sistema
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
