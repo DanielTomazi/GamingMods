@@ -1,4 +1,4 @@
-"""Aplica o mod Novos Grafites (Marc Ecko's Getting Up, PS2, SLUS-21032).
+"""Aplica o mod Grafites Novos (Marc Ecko's Getting Up, PS2, SLUS-21032).
 
 Uso: python aplicar_mod.py "original.iso" "saida.iso"
 A ISO original so e lida. O resultado vai para o arquivo de saida, que nao pode existir ainda."""

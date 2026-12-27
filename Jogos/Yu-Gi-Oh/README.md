@@ -4,7 +4,7 @@ Jogos de cartas da Konami baseados na série Yu-Gi-Oh!, em que você monta o seu
 
 ## The Duelists of the Roses
 
-<img src="Galeria/jogo/capa-duelists-of-the-roses.jpg" width="260" alt="Capa de Yu-Gi-Oh! The Duelists of the Roses">
+<img src="Imagens/capa-duelists-of-the-roses.jpg" width="260" alt="Capa de Yu-Gi-Oh! The Duelists of the Roses">
 
 Lançado no Japão em 2001 e na América do Norte em fevereiro de 2003. A história se passa na Guerra das Rosas, na Inglaterra, e você escolhe um lado: a rosa vermelha, de Yugi, ou a rosa branca, de Seto.
 
@@ -12,11 +12,11 @@ Os duelos acontecem em um tabuleiro. As cartas se movem pelas casas, o terreno m
 
 | Duelo no tabuleiro | Cartas na mão |
 |---|---|
-| ![Tabuleiro com cartas e terrenos diferentes](Galeria/jogo/tabuleiro.jpg) | ![Cinco cartas na mão do jogador](Galeria/jogo/cartas.jpg) |
+| ![Tabuleiro com cartas e terrenos diferentes](Imagens/tabuleiro.jpg) | ![Cinco cartas na mão do jogador](Imagens/cartas.jpg) |
 
 ## GX Tag Force Evolution
 
-<img src="Galeria/jogo/capa-gx-tag-force-evolution.jpg" width="260" alt="Capa de Yu-Gi-Oh! GX Tag Force Evolution">
+<img src="Imagens/capa-gx-tag-force-evolution.jpg" width="260" alt="Capa de Yu-Gi-Oh! GX Tag Force Evolution">
 
 Versão para PS2 do *GX Tag Force*, do PSP. Saiu na América do Norte com o nome *Yu-Gi-Oh! GX: The Beginning of Destiny*. É ambientado na Academia de Duelos do anime GX, com destaque para os duelos em dupla.
 
