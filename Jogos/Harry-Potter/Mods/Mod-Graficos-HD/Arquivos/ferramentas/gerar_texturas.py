@@ -30,7 +30,7 @@ def mapa_de_luz(nome):
 
 
 def extrair(iso):
-    """Uma tarefa por textura: (dados, nomes, canais, nomes que esta tarefa deve gravar)."""
+    """Uma tarefa por textura: (dados, nomes, canais, nomes a gravar, nome no jogo)."""
     j = jogo.Jogo(iso)
     if not any('SLUS_208.26' in q for q in j.arquivos):
         raise SystemExit('Esta ISO nao e a versao americana (SLUS-20826).')
@@ -58,7 +58,7 @@ def extrair(iso):
         novos = set(nm) - feitos
         if novos:
             feitos |= novos
-            tarefas.append((b, nm, textura.canais(textura.paletas(b)), novos))
+            tarefas.append((b, nm, textura.canais(textura.paletas(b)), novos, nome))
     return tarefas, feitos
 
 
@@ -85,7 +85,7 @@ def reduzir(x):
 
 
 def preparar(pasta, t):
-    b, nm, can, novos = t
+    b, nm, can, novos, _ = t
     P, ix = textura.paletas(b), textura.indices(b)
     for k, q in enumerate(nm):
         if can[k] is not None or q not in novos:
@@ -153,7 +153,7 @@ def montar(pasta, q, a):
 
 
 def finalizar(pasta, t):
-    b, nm, can, novos = t
+    b, nm, can, novos, _ = t
     P, ix = textura.paletas(b), textura.indices(b)
     base = None
     for k, q in enumerate(nm):
@@ -212,7 +212,7 @@ def main():
     if prontos != todos:
         raise SystemExit(f'Faltaram {len(todos - prontos)} arquivos na conversao.')
     diz('ok:', len(prontos), 'texturas em', destino)
-    print('A pasta _trabalho pode ser apagada.')
+    print('Para repintar os personagens, rode agora o repintar_personagens.py. Se nao for usar, pode apagar a _trabalho.')
 
 
 if __name__ == '__main__':

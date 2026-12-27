@@ -2,6 +2,8 @@
 
 Mod para **Harry Potter and the Sorcerer's Stone** (PS2, versão americana, SLUS-20826) que refaz as texturas do jogo com **4 vezes mais resolução** em cada direção: personagens, Hogwarts, objetos, feitiços, quadribol, retratos e menus. São **5.263 arquivos**.
 
+Os personagens recebem ainda um **repinte**: tecido com trama e dobras, cabelo com fios, tricô nos suéteres e pele com mais textura.
+
 Funciona no emulador **PCSX2**. A ISO não é modificada, e o save continua valendo.
 
 [Como instalar](#como-colocar-o-mod-no-jogo) · [Imagens](#o-mod-no-jogo) · [Arquivos do mod](#arquivos-do-mod)
@@ -9,6 +11,12 @@ Funciona no emulador **PCSX2**. A ISO não é modificada, e o save continua vale
 ## O mod no jogo
 
 As duas versões estão na mesma resolução (6x). O que muda são as texturas e os filtros.
+
+**Personagens**
+
+![Harry de frente, antes e depois](Galeria/personagem-frente.jpg)
+
+![Harry de costas, antes e depois](Galeria/personagem-costas.jpg)
 
 **Dormitório da Grifinória**
 
@@ -30,7 +38,7 @@ As duas versões estão na mesma resolução (6x). O que muda são as texturas e
 
 ## O que não muda
 
-- **Os modelos 3D.** O rosto e as roupas ganham detalhe, mas o contorno dos personagens continua com os mesmos polígonos do PS2.
+- **Os modelos 3D.** O rosto e as roupas ganham detalhe, mas os rostos mantêm o desenho original e o contorno dos personagens continua com os mesmos polígonos do PS2.
 - **Os mapas de luz.** Ampliados, eles criavam linhas nas paredes, então o mod usa os originais.
 - **Os vídeos** do jogo.
 
@@ -39,6 +47,7 @@ As duas versões estão na mesma resolução (6x). O que muda são as texturas e
 | Teste | Situação |
 |---|---|
 | Menus, prólogo, loja do Olivaras, dormitório e escadaria | Testado no PCSX2 2.9.268, sem defeitos visíveis |
+| Personagens repintados | Harry e Olivaras testados no jogo; os outros, só conferidos nas imagens |
 | Velocidade | 100% nas cenas do dormitório, em 6x, com uma RTX 4060 |
 | Resto de Hogwarts, demais feitiços, quadribol e chefes | Texturas geradas, mas não conferidas no jogo |
 | Outras placas de vídeo | Não testado |
@@ -69,9 +78,21 @@ python -m pip install -r requirements.txt
 python gerar_texturas.py "C:\Jogos\Harry Potter.iso" "C:\Jogos\HP-HD" --esrgan "C:\Jogos\realesrgan\realesrgan-ncnn-vulkan.exe" --texconv "C:\Jogos\texconv.exe"
 ```
 
-Levou 17 minutos com uma RTX 4060; em placas mais fracas demora mais. No fim aparece uma linha com `ok`. A pasta `_trabalho` pode ser apagada.
+Levou 17 minutos com uma RTX 4060; em placas mais fracas demora mais. No fim aparece uma linha com `ok`. Guarde a pasta `_trabalho` se for fazer o passo seguinte.
 
-### 3. Copie para o PCSX2
+### 3. Repinte os personagens (opcional)
+
+Sem este passo, os personagens ficam em HD, mas sem os tecidos e cabelos novos. Ele exige uma placa **NVIDIA** com 8 GB e cerca de 10 GB livres, porque baixa um modelo de IA (Stable Diffusion 1.5) na primeira vez. Tudo roda no seu computador.
+
+```bat
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -r requirements-personagens.txt
+python repintar_personagens.py "C:\Jogos\Harry Potter.iso" "C:\Jogos\HP-HD" --texconv "C:\Jogos\texconv.exe"
+```
+
+Levou cerca de 35 minutos com uma RTX 4060. No fim aparece uma linha com `ok`. Depois disso, a pasta `_trabalho` pode ser apagada.
+
+### 4. Copie para o PCSX2
 
 Copie a pasta `SLUS-20826` criada para dentro da pasta `textures` do PCSX2, normalmente `Documentos\PCSX2\textures`. O resultado deve ser:
 
@@ -79,7 +100,7 @@ Copie a pasta `SLUS-20826` criada para dentro da pasta `textures` do PCSX2, norm
 Documentos\PCSX2\textures\SLUS-20826\replacements\*.dds
 ```
 
-### 4. Ative
+### 5. Ative
 
 1. Feche o PCSX2.
 2. Abra `Documentos\PCSX2\gamesettings\SLUS-20826_C71A6146.ini` no Bloco de Notas. Se não existir, crie.
@@ -126,8 +147,9 @@ Apague o bloco do arquivo `.ini`, ou troque `LoadTextureReplacements` para `fals
 | Item | O que é |
 |---|---|
 | `ferramentas/gerar_texturas.py` | Cria o pacote de texturas |
+| `ferramentas/repintar_personagens.py` | Repinta roupas, cabelo e pele dos personagens |
 | `ferramentas/jogo.py` | Lê a ISO e os pacotes `.HOG` do jogo |
 | `ferramentas/textura.py` | Lê as texturas e calcula o nome que o PCSX2 procura |
-| `ferramentas/requirements.txt` | Bibliotecas do Python usadas pelo programa |
+| `ferramentas/requirements.txt`, `ferramentas/requirements-personagens.txt` | Bibliotecas do Python usadas pelos programas |
 
 [Voltar para Harry Potter and the Sorcerer's Stone](../../README.md)
