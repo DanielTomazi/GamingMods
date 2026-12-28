@@ -34,4 +34,4 @@ Jogos/
 
 Aqui não há ISOs, BIOS nem links para baixar jogos. Você precisa ter a sua própria cópia do jogo.
 
-Projeto de fã, gratuito e sem ligação com as empresas dos jogos. Nomes e marcas pertencem aos seus donos.
+Projeto de fã.
