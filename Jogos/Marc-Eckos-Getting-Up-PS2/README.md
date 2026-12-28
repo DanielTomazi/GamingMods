@@ -24,7 +24,8 @@ Você é Trane, um jovem grafiteiro que quer deixar seu nome por toda a cidade d
 
 | Mod | O que faz |
 |---|---|
-| [Grafites Novos](Mods/Mod-Grafites-Novos/Instrucoes.md) | Acrescenta 39 grafites inéditos ao blackbook do Trane |
+| [Grafites Novos](Mods/Mod-Grafites-Novos/Instrucoes.md) | Acrescenta 87 grafites inéditos ao blackbook do Trane |
+| [10 Grafites por Fase](Mods/Mod-10-Grafites-por-Fase/Instrucoes.md) | Libera o grafite travado pela missão e permite levar até 10 por fase |
 
 *Imagens: página na [Steam](https://store.steampowered.com/app/260190) (versão de PC) e capa do acervo [ps2-covers](https://github.com/xlenore/ps2-covers). Direitos dos respectivos titulares.*
 

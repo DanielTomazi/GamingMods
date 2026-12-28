@@ -11,13 +11,9 @@ src,dst=sys.argv[1:3]; tex=os.path.join(os.path.dirname(os.path.abspath(__file__
 if os.path.exists(dst): sys.exit('O arquivo de saida ja existe: '+dst)
 assert os.path.abspath(src).lower()!=os.path.abspath(dst).lower()
 SEC=2048; B0=6118*SEC; B1=949774*SEC; L1=261718016; HL,HS=6026,188037
-#  nome, largura/altura no blackbook, largura/altura no mundo
-AER=[('FF_AerosolZ01_01',72,72,48,48),('FF_AerosolZ01_02',72,72,48,48),('FF_AerosolZ01_03',96,48,60,32),('FF_AerosolZ01_04',72,72,50,50),('FF_AerosolZ01_05',96,48,60,32),('FF_AerosolZ01_06',96,48,60,32),('FF_AerosolZ01_07',96,48,58,30),('FF_AerosolZ01_08',72,72,50,50)]
-POS=[(f'FF_PosterZ01_0{i}',72,90,30,40) for i in(1,2,3,4)]
 PC=json.load(open(os.path.join(tex,'..','pieces.json'))) # nome -> 4 cores de escorrido
 DIM={'AT':(4,2,'false'),'AW':(4,2,'true'),'AM':(4,2,'true'),'RU':(6,3,'false'),'WP':(4,2,'false')}
 TIPO={'am':0,'ru':1,'at':2,'wp':3,'aw':4}
-UNLOCK=3 # StoryUnlock_M01Freeform
 f=open(src,'rb'); f.seek(HL*SEC); hsh=f.read(HS); assert hsh.startswith(b'_ps2\\modules\\SIO2MAN.IRX 0 6641 144')
 idx={}
 for l in hsh.decode('latin1').split('\r\n'):
@@ -27,13 +23,6 @@ def rd(n): k,s,o=idx[n]; f.seek((B1 if k else B0)+o); return f.read(s)
 tx={os.path.basename(p)[:-4]:open(p,'rb').read() for p in glob.glob(os.path.join(tex,'*.st2'))}
 # ---- menu
 SH='engine\\pak\\res_m_rhapsody_shell.pak'; b=rd(SH); c=chain(b); assert len(c)==1214 and c[-1][1]+c[-1][2]==len(b)
-I=b'\x10\0\0\0FreeformGraffiti'
-def rec(n,w,h): e=n.lower().encode(); return I+struct.pack('<I',len(e))+e+struct.pack('<HHI',w,h,UNLOCK)+bytes(22)
-def addpage(d,items,cnt):
-    i=d.find(I); assert struct.unpack_from('<I',d,i-4)[0]==cnt; o=i
-    for _ in range(cnt): assert d[o:o+20]==I; o+=24+struct.unpack_from('<I',d,o+20)[0]+30
-    assert d[o:o+20]!=I; x=b''.join(rec(n,w,h) for n,w,h,_,_ in items)
-    d=bytearray(d[:i-4]+struct.pack('<I',cnt+len(items))+d[i:o]+x+d[o:]); t,z=struct.unpack_from('<2I',d,8); struct.pack_into('<2I',d,8,t+len(x),z+len(x)); return bytes(d)
 H=c[0][1]; r0=parse(b,H); assert build(r0)==b[:H]
 MP=b'\x0c\0\0\0MissionPiece'
 def addpieces(d):
@@ -71,21 +60,18 @@ def addhdr(r,names,anc):
 hd=None; PN=[n.lower()+'_f' for n in sorted(PC)]
 # as miniaturas precisam seguir a ordem em que as paginas as citam: cada grupo entra logo apos o ultimo do seu tipo
 def itens(d): return [d[m.end()+4:m.end()+4+struct.unpack_from('<I',d,m.end())[0]].decode().lower() for m in re.finditer(rb'\x0c\0\0\0MissionPiece|\x10\0\0\0FreeformGraffiti',d)]
-def ultimo(pg): return next(itens(b[r[1]:r[1]+r[2]])[-1] for r in c if r[6].endswith('\\blackbook_'+pg+'.xbl_xml'))
 GR={'am_traneb05_01_f':'am','ru_tranem11_14_f3':'ru','at_traneb07_01_f':'at','wp_traneb07_01_f':'wp','aw_tranem08_17_f3':'aw'}
-GR={k:[n for n in PN if n[:2]==v] for k,v in GR.items()}; GR[ultimo('aerosol')]=[n.lower() for n,*_ in AER]; GR[ultimo('posters')]=[n.lower() for n,*_ in POS]
+GR={k:[n for n in PN if n[:2]==v] for k,v in GR.items()}
 for k,v in GR.items(): hd=addhdr(r0,v,k) if v else hd
 q=parse(hd,len(hd)); assert build(q)==hd
 parts=[]
 tpl=next(b[r[1]:r[1]+r[2]-r[3]] for r in c if r[6].endswith('ff_aerosolm01_01.st2')); novos={}
-for n in PN+[n.lower() for n,*_ in AER+POS]:
+for n in PN:
     s=tx[n]; path=f'interfc\\front_end\\tag_art\\{n}.st2'.encode()
     nl=struct.unpack_from('<I',tpl,20)[0]; novos[n]=(struct.pack('<6I',1,0,24+len(path)+len(tpl)-24-nl+len(s),len(s),0,len(path))+path+tpl[24+nl:]+s)
 for r in c:
     d=b[r[1]:r[1]+r[2]]
-    if r[6].endswith('\\blackbook_aerosol.xbl_xml'): d=addpage(d,AER,65)
     if r[6].endswith('\\blackbook_pieces.xbl_xml'): d=addpieces(d)
-    if r[6].endswith('\\blackbook_posters.xbl_xml'): d=addpage(d,POS,77)
     parts.append(d)
     if 'tag_art' in r[6]: parts+=[novos[n] for n in GR.get(r[6].split('\\')[-1][:-4],[])]
 out=[hd]; pos=len(hd)
@@ -93,25 +79,43 @@ for d in parts:
     d=bytearray(d); struct.pack_into('<I',d,4,pos); assert struct.unpack_from('<I',d,8)[0]==len(d); out.append(bytes(d)); pos+=len(d)
 shell=b''.join(out)
 k=chain(shell); assert [r[6].split('\\')[-1][:-4] for r in k if 'tag_art' in r[6]]==[n for r in k if '\\blackbook_' in r[6] for n in itens(shell[r[1]:r[1]+r[2]])],'ordem das miniaturas'
-assert len(chain(shell))==1214+12+len(PC)
+assert len(chain(shell))==1214+len(PC)
 # ---- copia e grava
 shutil.copyfile(src,dst); g=open(dst,'r+b'); size=os.path.getsize(dst)
-def ff(n,w,h,t): return f'<Freeform Name="{n}" TextureFile="{n}" Width="{w}" Height="{h}">\r\n<FreeformType>{t}</FreeformType>\r\n'+('<Color red="255" green="255" blue="255"/>\r\n' if t=='Aerosol' else '')+'</Freeform>\r\n'
-new=''.join(ff(n,w,h,'Aerosol') for n,_,_,w,h in AER)+''.join(ff(n,w,h,'Poster') for n,_,_,w,h in POS)
 cor=lambda c:'<Color red="%d" green="%d" blue="%d"/>\n'%tuple(c)
 def ta(n):
     w,h,x=DIM[n[:2]]; c=PC[n]; t={'RU':'Roller','WP':'WheatPaste'}.get(n[:2],'Aerosol')
     return f'<TagArea Name="{n}" Width="{w}" Height="{h}" Complex="{x}">\n<TagType>{t}</TagType>\n<Texture File="{n}"/>\n'+('' if n[:2]=='RU' else cor(c[0]))+'<DripPalette>\n'+''.join(map(cor,c))+'</DripPalette>\n</TagArea>\n'
-new=(new+''.join(ta(n) for n in sorted(PC))).replace('\r','')
-lv=0
+new=''.join(ta(n) for n in sorted(PC)).replace('\r','').replace('\n','')
+# A lista de cada fase tem tamanho fixo. O espaco extra vem de compactar, sem mudar o conteudo, a propria lista e tres
+# arquivos de texto que ficam logo antes dela no pacote; tudo que vem depois continua na mesma posicao.
+def semespaco(t): return re.sub(rb'>\s+<',b'><',re.sub(rb'<!--.*?-->',b'',t,flags=re.S))
+def semcoment(t): return re.sub(rb'(?m)^[ \t]*(#[^\n]*)?\r?\n',b'',t)
+CP={'gameinfo\\aiclass.xml':semespaco,'gameinfo\\weaponproperties.pin':semcoment,'gameinfo\\screenelement.txt':semcoment}
+lv=0; folga=10**9
 for n,(k,s,o) in idx.items():
     if not n.endswith('.pak') or n==SH: continue
-    d=rd(n); i=d.find(b'gameinfo\\tagareas.xml\0')
-    if i<0: continue
-    a=d.find(b'<?xml',i); e=d.find(b'</tagareas>',a); assert 0<a-i<64 and e>0 and d.find(b'<?xml',a+5)>e or d.find(b'<?xml',a+5)<0
-    x=re.sub(r'(?m)^[\t ]+','',d[a:e].decode('latin1').replace('\r\n','\n')); y=(x+new).encode('latin1'); assert len(y)<=e-a
-    g.seek((B1 if k else B0)+o+a); g.write(y+b' '*(e-a-len(y))); lv+=1
-print('fases atualizadas',lv,'folga xml',e-a-len(y))
+    d=rd(n)
+    if d.find(b'gameinfo\\tagareas.xml\0')<0: continue
+    c=chain(d); z=next(i for i,r in enumerate(c) if r[6].lower()=='gameinfo\\tagareas.xml'); p=next(i for i in range(z) if c[i][6].lower()=='gameinfo\\aiclass.xml')
+    assert z-p==6; ini,fim=c[p][1],c[z][1]+c[z][2]; out=[]; tam={}; pos=ini
+    def poe(r,corpo):
+        global pos
+        x=bytearray(d[r[1]:r[1]+r[2]-r[3]]); struct.pack_into('<3I',x,4,pos,len(x)+len(corpo),len(corpo)); out.append(bytes(x)+corpo); pos+=len(out[-1]); tam[r[6].lower()]=len(corpo)
+    for r in c[p:z]: t=d[r[1]+r[2]-r[3]:r[1]+r[2]]; poe(r,CP.get(r[6].lower(),bytes)(t))
+    r=c[z]; t=semespaco(d[r[1]+r[2]-r[3]:r[1]+r[2]]).rstrip(); assert t.endswith(b'</tagareas>')
+    t=t[:-11]+new.encode('latin1'); livre=fim-pos-(r[2]-r[3])-len(t)-13; assert livre>=0,('nao cabe na fase',n,livre); folga=min(folga,livre)
+    poe(r,t+b' '*livre+b'</tagareas>\r\n'); assert pos==fim
+    # o cabecalho do pacote tambem guarda o tamanho de cada arquivo
+    H=c[0][1]; h=parse(d,H); assert build(h)==d[:H]; nm=lambda q:h['blob'][q:].split(b'\0')[0].decode('latin1').lower(); m=0
+    for ty in h['types']:
+        for x in ty['recs']:
+            q='gameinfo\\'+nm(h['arr'][x[0]&0xffff])+'.'+ty['ext'].decode().lower()
+            if q in tam and q in list(CP)+['gameinfo\\tagareas.xml']: v=x[2][0]; assert len(x[2])==1 and v[2]==next(r[3] for r in c[p:z+1] if r[6].lower()==q); x[2]=[(v[0],v[1],tam[q])]; m+=1
+    assert m==4; hb=build(h); assert len(hb)==H
+    e=hb+d[H:ini]+b''.join(out)+d[fim:]; assert len(e)==len(d) and [(r[1],r[6]) for r in chain(e)][z+1:]==[(r[1],r[6]) for r in c][z+1:]
+    g.seek((B1 if k else B0)+o); g.write(e[:fim]); lv+=1
+print('fases atualizadas',lv,'folga na lista',folga)
 cur=L1; lines=[]
 def put(d):
     global cur
@@ -119,8 +123,10 @@ def put(d):
 o=put(shell); h=hsh.decode('latin1'); old=[l for l in h.split('\r\n') if l.lower().startswith(SH+' ')]; assert len(old)==1
 h=h.replace(old[0],f'{old[0].split()[0]} 1 {len(shell)} {o}')
 if not h.endswith('\r\n'): h+='\r\n'
+# as texturas ocupam o lugar do menu original, que deixou de ser usado
+k0,s0,o0=idx[SH]; assert k0==0 and o0%SEC==0 and not any(k==0 and n!=SH and o<o0+s0 and o+z>o0 for n,(k,z,o) in idx.items()); t0=o0
 for n in sorted(tx):
-    o=put(tx[n]); h+=f'engine\\textures\\tag_art\\{n}.st2 1 {len(tx[n])} {o}\r\n'
+    z=len(tx[n]); assert t0+z<=o0+s0; g.seek(B0+t0); g.write(tx[n]); h+=f'engine\\textures\\tag_art\\{n}.st2 0 {z} {t0}\r\n'; t0+=(z+SEC-1)//SEC*SEC
 newL1=cur; hb=h.encode('latin1'); hl=(B1+cur)//SEC; put(hb); assert B1+cur<=size
 # ---- diretorio da ISO
 def patchrec(name,lba,sz):
