@@ -8,7 +8,7 @@ Este repositório reúne mods para vários jogos. Cada mod vem com os arquivos n
 |---|---|---|
 | [Marc Ecko's Getting Up](Jogos/Marc-Ecko/README.md) | PS2 | [Grafites Novos](Jogos/Marc-Ecko/Mods/Mod-Grafites-Novos/Instrucoes.md) |
 | [Harry Potter and the Sorcerer's Stone](Jogos/Harry-Potter/README.md) | PS2 | [Gráficos HD](Jogos/Harry-Potter/Mods/Mod-Graficos-HD/Instrucoes.md) |
-| [Bully](Jogos/Bully/README.md) | PS2 | em breve |
+| [Bully](Jogos/Bully/README.md) | PS2 | [Menu de Personagens](Jogos/Bully/Mods/Mod-Menu-de-Personagens/Instrucoes.md) |
 | [Yu-Gi-Oh!](Jogos/Yu-Gi-Oh/README.md) | PS2 | em breve |
 
 ## O que tem em cada pasta

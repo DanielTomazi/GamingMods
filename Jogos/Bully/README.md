@@ -22,7 +22,9 @@ As telas são da versão *Scholarship Edition*, com gráficos melhores que os do
 
 ## Mods
 
-Em breve.
+| Mod | O que faz |
+|---|---|
+| [Menu de Personagens](Mods/Mod-Menu-de-Personagens/Instrucoes.md) | Abre um menu no jogo para jogar com 234 personagens |
 
 *Imagens: página do jogo na [Steam](https://store.steampowered.com/app/12200) e capa do acervo [ps2-covers](https://github.com/xlenore/ps2-covers). Direitos da Rockstar Games.*
 
