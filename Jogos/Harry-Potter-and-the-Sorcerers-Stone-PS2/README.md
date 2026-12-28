@@ -1,4 +1,6 @@
-# Harry Potter and the Sorcerer's Stone
+# Harry Potter and the Sorcerer's Stone (PS2)
+
+**Versão usada aqui:** PlayStation 2, americana (NTSC-U, SLUS-20826).
 
 ## Sobre o jogo
 

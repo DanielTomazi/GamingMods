@@ -1,4 +1,4 @@
--- Menu de Personagens para Bully (PS2, SLUS-21269).
+-- Menu de Personagens para Bully: Canis Canem Edit (PS2, SLUS-21269).
 -- Compilado em menu.lur com o luac 5.0.2 usando float como tipo numerico, como o jogo exige.
 -- Os textos usam codigos para os acentos: \227 = a com til, \237 = i agudo, \245 = o com til,
 -- \225 = a agudo, \231 = c cedilha.

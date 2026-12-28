@@ -49,7 +49,7 @@ Na página inicial do repositório, clique em **Code > Download ZIP** e extraia 
 
 A ISO original fica intacta e você passa a ter duas versões do jogo.
 
-1. Abra a pasta `Jogos/Marc-Ecko/Mods/Mod-Grafites-Novos/Arquivos/ferramentas`.
+1. Abra a pasta `Jogos/Marc-Eckos-Getting-Up-PS2/Mods/Mod-Grafites-Novos/Arquivos/ferramentas`.
 2. No Windows, clique na barra de endereço da pasta, digite `cmd` e aperte Enter.
 3. Rode o comando abaixo, trocando os caminhos pelos seus:
 

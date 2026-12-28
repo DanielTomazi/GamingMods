@@ -1,6 +1,6 @@
 # Mod Menu de Personagens
 
-Mod para **Bully** (PS2, versão americana, SLUS-21269) que abre um menu dentro do jogo para você jogar com **234 personagens**: alunos, professores, moradores da cidade e até animais.
+Mod para **Bully: Canis Canem Edit** (PS2, versão americana, SLUS-21269; não é a *Scholarship Edition*) que abre um menu dentro do jogo para você jogar com **234 personagens**: alunos, professores, moradores da cidade e até animais.
 
 [Como instalar](#como-colocar-o-mod-no-jogo) · [Como usar](#como-usar) · [Personagens](#personagens) · [Arquivos do mod](#arquivos-do-mod)
 
@@ -53,7 +53,7 @@ Na página inicial do repositório, clique em **Code > Download ZIP** e extraia 
 
 A ISO original fica intacta e você passa a ter duas versões do jogo.
 
-1. Abra a pasta `Jogos/Bully/Mods/Mod-Menu-de-Personagens/Arquivos/ferramentas`.
+1. Abra a pasta `Jogos/Bully-Canis-Canem-Edit-PS2/Mods/Mod-Menu-de-Personagens/Arquivos/ferramentas`.
 2. No Windows, clique na barra de endereço da pasta, digite `cmd` e aperte Enter.
 3. Rode o comando abaixo, trocando os caminhos pelos seus:
 
@@ -151,4 +151,4 @@ Volte a usar a ISO original.
 
 Para mudar a lista, edite `menu.lua` em codificação Latin-1 e compile com o `luac` do **Lua 5.0** para 32 bits: `luac -s -o menu.lur menu.lua`. O resultado precisa ter até 20.480 bytes.
 
-[Voltar para Bully](../../README.md)
+[Voltar para Bully: Canis Canem Edit](../../README.md)

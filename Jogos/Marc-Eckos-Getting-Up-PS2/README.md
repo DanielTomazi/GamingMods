@@ -1,4 +1,6 @@
-# Marc Ecko's Getting Up: Contents Under Pressure
+# Marc Ecko's Getting Up: Contents Under Pressure (PS2)
+
+**Versão usada aqui:** PlayStation 2, americana (NTSC-U, SLUS-21032).
 
 ## Sobre o jogo
 

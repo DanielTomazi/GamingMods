@@ -69,7 +69,7 @@ As texturas vêm da arte do jogo, por isso não estão neste repositório. Um pr
 
 ### 2. Crie as texturas
 
-1. Abra a pasta `Jogos/Harry-Potter/Mods/Mod-Graficos-HD/Arquivos/ferramentas`.
+1. Abra a pasta `Jogos/Harry-Potter-and-the-Sorcerers-Stone-PS2/Mods/Mod-Graficos-HD/Arquivos/ferramentas`.
 2. Clique na barra de endereço, digite `cmd` e aperte Enter.
 3. Rode os comandos, trocando os caminhos pelos seus:
 

@@ -1,0 +1,27 @@
+# Yu-Gi-Oh! GX Tag Force Evolution (PS2)
+
+**Versão usada aqui:** PlayStation 2, europeia (PAL, SLES-55017).
+
+<img src="https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLES-55017.jpg" width="260" alt="Capa de Yu-Gi-Oh! GX Tag Force Evolution para PS2">
+
+## Sobre o jogo
+
+**Yu-Gi-Oh! GX Tag Force Evolution** é um jogo de cartas da Konami, lançado na Europa em dezembro de 2007. É a versão para PlayStation 2 do *GX Tag Force*, do PSP. Na América do Norte, saiu em janeiro de 2008 com o nome *Yu-Gi-Oh! GX: The Beginning of Destiny*.
+
+O jogo se passa na Academia de Duelos do anime GX. Você monta o seu deck e enfrenta os personagens da série, com destaque para os duelos em dupla.
+
+## Imagens do jogo
+
+| Tela de título | Loja da Academia |
+|---|---|
+| ![Tela de título](https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Titles/Yu-Gi-Oh%21%20GX%20-%20Tag%20Force%20Evolution%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png) | ![Personagens na loja de cartas da Academia](https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Snaps/Yu-Gi-Oh%21%20GX%20-%20Tag%20Force%20Evolution%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png) |
+
+As telas estão em francês; o jogo tem vários idiomas.
+
+## Mods
+
+Em breve.
+
+*Imagens: acervos [ps2-covers](https://github.com/xlenore/ps2-covers) e [libretro-thumbnails](https://github.com/libretro-thumbnails/Sony_-_PlayStation_2). Direitos da Konami e dos demais titulares.*
+
+[Voltar à lista de jogos](../../README.md)

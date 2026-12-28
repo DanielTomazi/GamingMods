@@ -1,4 +1,4 @@
-"""Aplica o mod Menu de Personagens (Bully, PS2, SLUS-21269).
+"""Aplica o mod Menu de Personagens (Bully: Canis Canem Edit, PS2, SLUS-21269).
 
 Uso: python aplicar_mod.py "original.iso" "saida.iso"
 A ISO original so e lida. O resultado vai para o arquivo de saida, que nao pode existir ainda."""
@@ -34,7 +34,7 @@ def achar(f, caminho):
                 achou = struct.unpack_from('<I', d, o + 2)[0], struct.unpack_from('<I', d, o + 10)[0]
             o += d[o]
         if not achou:
-            raise SystemExit('Esta ISO nao e a versao americana de Bully (SLUS-21269).')
+            raise SystemExit('Esta ISO nao e a versao americana de Bully: Canis Canem Edit para PS2 (SLUS-21269).')
         setor, tam = achou
     return setor * SETOR, tam
 
@@ -123,7 +123,7 @@ def main():
             ini, n, nome = struct.unpack_from('<II24s', tabela, i)
             itens[nome.split(b'\0')[0].decode('latin1')] = (pimg + ini * SETOR, n * SETOR)
         if VAGA not in itens or GANCHO not in itens:
-            raise SystemExit('Esta ISO nao e a versao americana de Bully (SLUS-21269).')
+            raise SystemExit('Esta ISO nao e a versao americana de Bully: Canis Canem Edit para PS2 (SLUS-21269).')
         f.seek(itens[GANCHO][0])
         gancho = f.read(itens[GANCHO][1])
     if b'SObjTest.lua\0' in gancho:
