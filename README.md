@@ -4,14 +4,12 @@ Este repositório reúne mods para vários jogos. Cada mod vem com os arquivos n
 
 ## Jogos
 
-| Jogo | Plataforma | Versão | Mods |
-|---|---|---|---|
-| [Marc Ecko's Getting Up: Contents Under Pressure](Jogos/Marc-Eckos-Getting-Up-PS2/README.md) | PS2 | Americana (SLUS-21032) | [Grafites Novos](Jogos/Marc-Eckos-Getting-Up-PS2/Mods/Mod-Grafites-Novos/Instrucoes.md) |
-| [Harry Potter and the Sorcerer's Stone](Jogos/Harry-Potter-and-the-Sorcerers-Stone-PS2/README.md) | PS2 | Americana (SLUS-20826) | [Gráficos HD](Jogos/Harry-Potter-and-the-Sorcerers-Stone-PS2/Mods/Mod-Graficos-HD/Instrucoes.md) |
-| [Bully: Canis Canem Edit](Jogos/Bully-Canis-Canem-Edit-PS2/README.md) | PS2 | Americana (SLUS-21269) | [Menu de Personagens](Jogos/Bully-Canis-Canem-Edit-PS2/Mods/Mod-Menu-de-Personagens/Instrucoes.md) |
-| [Yu-Gi-Oh! GX Tag Force Evolution](Jogos/Yu-Gi-Oh-GX-Tag-Force-Evolution-PS2/README.md) | PS2 | Europeia (SLES-55017) | em breve |
-
-Os mods só funcionam na versão indicada. O código entre parênteses identifica a versão do disco.
+| Jogo | Plataforma | Mods |
+|---|---|---|
+| [Marc Ecko's Getting Up: Contents Under Pressure](Jogos/Marc-Eckos-Getting-Up-PS2/README.md) | PS2 | [Grafites Novos](Jogos/Marc-Eckos-Getting-Up-PS2/Mods/Mod-Grafites-Novos/Instrucoes.md) |
+| [Harry Potter and the Sorcerer's Stone](Jogos/Harry-Potter-and-the-Sorcerers-Stone-PS2/README.md) | PS2 | [Gráficos HD](Jogos/Harry-Potter-and-the-Sorcerers-Stone-PS2/Mods/Mod-Graficos-HD/Instrucoes.md) |
+| [Bully: Canis Canem Edit](Jogos/Bully-Canis-Canem-Edit-PS2/README.md) | PS2 | [Menu de Personagens](Jogos/Bully-Canis-Canem-Edit-PS2/Mods/Mod-Menu-de-Personagens/Instrucoes.md) |
+| [Yu-Gi-Oh! GX Tag Force Evolution](Jogos/Yu-Gi-Oh-GX-Tag-Force-Evolution-PS2/README.md) | PS2 | em breve |
 
 ## O que tem em cada pasta
 
