@@ -1,0 +1,10 @@
+numpy
+pillow
+xxhash
+opencv-python-headless
+diffusers
+transformers
+accelerate
+safetensors
+huggingface_hub
+rapidocr-onnxruntime
