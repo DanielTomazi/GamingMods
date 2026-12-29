@@ -1,20 +1,22 @@
 # Mod Exame de Admissão
 
-Mod para **Yu-Gi-Oh! GX Tag Force Evolution** (PS2, versão europeia, PAL, SLES-55017) que troca o começo da história por um **exame de admissão**: você arruma o deck, duela com um aluno sorteado e o resultado decide se vai para o **Obelisco Azul**, o **Ra Amarelo** ou o **Slifer Vermelho**, com uniforme e quarto próprios.
+Mod para **Yu-Gi-Oh! GX Tag Force Evolution** (PS2, versão europeia, PAL, SLES-55017) que troca o começo da história por um **exame de admissão**: você arruma o deck, duela com um aluno sorteado e o resultado decide se vai para o **Obelisco Azul**, o **Ra Amarelo** ou o **Slifer Vermelho**, com quarto próprio e uniforme à sua escolha.
 
-[Como instalar](#como-colocar-o-mod-no-jogo) · [Como é o exame](#como-é-o-exame) · [Pular as aulas](#pular-as-aulas) · [Como remover](#como-remover) · [Arquivos do mod](#arquivos-do-mod)
+[Como instalar](#como-colocar-o-mod-no-jogo) · [Como é o exame](#como-é-o-exame) · [Trocar de uniforme](#trocar-de-uniforme) · [Pular as aulas](#pular-as-aulas) · [Como remover](#como-remover) · [Arquivos do mod](#arquivos-do-mod)
 
 ## Imagens
 
 ![Jogador com o uniforme azul no quarto do Obelisco](Galeria/jogo-quarto-obelisco.jpg)
 
-Captura do jogo: o jogador, já com o uniforme azul, no quarto do Obelisco.
+Captura do jogo: o jogador, já com o uniforme azul, no quarto do Obelisco. Foi feita numa versão anterior, sem o guarda-roupa e com o desenho antigo do uniforme.
+
+![As cinco variações de uniforme de cada dormitório](Galeria/uniformes.jpg)
 
 | Quarto do Ra | Quarto do Obelisco |
 |---|---|
 | ![Quarto do jogador no Ra](Galeria/quarto-ra.jpg) | ![Quarto do jogador no Obelisco](Galeria/quarto-obelisco.jpg) |
 
-As duas imagens da tabela foram geradas a partir dos arquivos do mod; **não são capturas do jogo**.
+Os uniformes e os quartos acima foram gerados a partir dos arquivos do mod; **não são capturas do jogo**.
 
 ## Como é o exame
 
@@ -35,8 +37,8 @@ O deck montado antes, em **Deck Menu > Deck Edit** no menu principal, já chega 
 
 ## O que muda depois
 
-- **Uniforme:** no Ra e no Obelisco, o seu personagem anda pela Academia com o paletó e o boné da cor do dormitório.
-- **Retrato:** a foto antes do duelo e a pequena, durante o duelo, seguem o uniforme.
+- **Uniforme:** no Ra e no Obelisco, o seu personagem anda pela Academia com a roupa e o boné do dormitório: jaqueta no Ra e casaco comprido no Obelisco.
+- **Retrato:** a foto antes do duelo e a pequena, durante o duelo, seguem o uniforme e as cores escolhidas.
 - **Quarto próprio:** com cama para dormir e PC funcionando. O do Ra é arrumado e estudioso; o do Obelisco é uma suíte com sala de estar.
 - **Visitas no lugar certo:** quem procura você no quarto durante a história vai ao quarto do seu dormitório.
 - **Primeiro dia:** o Bastion leva você ao Ra, e o Crowler, ao Obelisco. No Slifer, a cena é a original.
@@ -51,6 +53,18 @@ O deck montado antes, em **Deck Menu > Deck Edit** no menu principal, já chega 
 O exame vale só para uma **história nova** pela Parte 1. Saves antigos continuam no Slifer, como estavam.
 
 Algumas falas originais ainda podem tratar você como aluno do Slifer: o mod corrige as do primeiro dia, não as milhares do resto do jogo.
+
+## Trocar de uniforme
+
+No seu quarto, pare em frente ao guarda-roupa. Quando aparecer o balão **"!"**, aperte o mesmo botão que usa no PC e escolha as cores na lista. A troca é na hora e fica gravada quando você salva o jogo.
+
+| Dormitório | Onde fica | Opções na lista |
+|---|---|---|
+| Slifer | A estante ao lado do beliche | Original, branco e vermelho, preto e vermelho, vermelho e branco, vermelho e preto |
+| Ra | O guarda-roupa aberto, ao lado da estante de livros | Original, branco e amarelo, preto e amarelo, amarelo e branco, amarelo e preto |
+| Obelisco | O guarda-roupa aberto, à direita da cama | Original, branco e azul, preto e azul, azul e preto, azul e dourado |
+
+A primeira cor é a do tecido, e a segunda, a dos detalhes. A lista aparece no idioma do jogo. Isso também funciona em saves antigos. Uma história nova começa com o uniforme original.
 
 ## Pular as aulas
 
@@ -91,10 +105,12 @@ Se você responder "Não" às cartas, um deck já montado com cartas que você n
 |---|---|
 | Código do mod, rodado fora do emulador | Funcionou |
 | Falas e escolhas do exame, em todos os resultados e nos cinco idiomas, num simulador do roteiro | Funcionou |
-| Passagem livre até a cama, o PC e a porta dos quartos | Funcionou |
+| Passagem livre até a cama, o PC, o guarda-roupa e a porta dos quartos | Funcionou |
 | Aplicar e remover, sozinho e com os outros três mods | Funcionou; a remoção devolve a ISO idêntica |
 | Exame e chegada ao dormitório Obelisco no PCSX2 | Funcionou |
-| Quarto e uniforme do Obelisco no PCSX2 | Funcionou |
+| Quarto do Obelisco no PCSX2 | Funcionou, antes de entrar o guarda-roupa |
+| Troca de uniforme (cores, lista nos cinco idiomas, cama e PC ainda funcionando), fora do emulador | Funcionou |
+| Troca de uniforme e uniformes redesenhados no PCSX2 | Ainda não testado |
 | Leitura dos quartos e retratos dos três dormitórios, fora do emulador | Funcionou depois da correção |
 | Chegada ao Ra e ao Slifer e retratos antes do duelo no PCSX2 | Ainda não testado |
 | Pular as aulas, em todos os dias do calendário, fora do emulador | Funcionou |
@@ -181,7 +197,9 @@ python aplicar_mod.py --remover "C:\Jogos\Tag Force.iso"
 
 - **Nenhum arquivo do jogo vem no mod.** Tudo é montado na instalação, a partir da sua ISO.
 - O dormitório fica em duas marcas livres do save. Quando o jogo pede o quarto, o personagem ou os retratos, o mod entrega a versão daquele dormitório, gravada no fim da ISO.
-- O uniforme junta a cabeça do jogador, com o boné recolorido, ao corpo dos alunos do Ra e do Obelisco que já existem no jogo e têm os mesmos quadros de animação.
+- O uniforme do Ra é o desenho do próprio jogador, com outras cores. O do Obelisco acrescenta a ele a cauda do casaco dos alunos do Obelisco, que têm os mesmos quadros de animação.
+- As cores não ficam prontas na imagem. Um pedaço da paleta guarda uma "receita" de cada tom, e o jogo pinta esses tons com as cores escolhidas antes de desenhar. Por isso a troca é na hora e não ocupa espaço na ISO.
+- A lista do guarda-roupa é a mesma janela do PC do quarto, com outros textos.
 - Os quartos usam os mesmos pontos de cama, PC, porta e visitas do quarto original, e por isso as cenas da história continuam funcionando.
 - A pergunta antes da aula é a do próprio jogo. O mod só decide quando ela aparece e lê do roteiro da aula as cartas de quem faltou.
 - As cenas de chegada ao Ra e ao Obelisco ocupam capítulos que vinham vazios no jogo.

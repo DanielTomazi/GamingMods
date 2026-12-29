@@ -179,6 +179,9 @@ def gim_ler(g):
     P = np.frombuffer(pal[4], 'u1')
     P = P[:len(P) // 4 * 4].reshape(-1, 4)
     if fmt == 5:
+        if len(P) == 256:                # paleta na ordem do PS2
+            i = np.arange(256)
+            P = P[i & ~0x18 | (i & 8) << 1 | (i & 16) >> 1]
         s = (w + pa - 1) // pa * pa
         return P[np.frombuffer(d, 'u1', s * h).reshape(h, s)[:, :w]]
     s = (w // 2 + pa - 1) // pa * pa

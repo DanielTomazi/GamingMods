@@ -15,7 +15,7 @@ Capturas do jogo com algumas das áreas novas:
 | ![Saguão do Obelisco masculino](Galeria/jogo-saguao-obelisco-masculino.jpg) Saguão do Obelisco masculino | ![Quartos do Obelisco feminino](Galeria/jogo-quartos-obelisco-feminino.jpg) Quartos do Obelisco feminino |
 | ![Heliporto](Galeria/jogo-heliporto.jpg) Heliporto | |
 
-> **Ainda em refinamento:** alguns pontos do visual precisam melhorar, principalmente tudo o que é natureza: árvores, grama e flores.
+> Estas capturas são de uma versão anterior. As listras no chão e as plantas embaralhadas que apareciam em algumas áreas foram corrigidas depois.
 
 ### Visão geral das áreas
 
@@ -36,11 +36,12 @@ As imagens desta parte foram geradas a partir dos arquivos do mod; **não são c
 - **Mesmo estilo de maquete:** câmera, escala e luz seguem as salas do jogo.
 - **Visual próprio:** paredes, pisos, móveis e plantas têm texturas novas, desenhadas para este mod. Cada área segue o que o anime mostra: as equações nas paredes do Bastion, o azul e dourado do Obelisco, o castelo da Camula. São recriações, não cópias quadro a quadro.
 - **Cada lugar do mapa abre uma lista:** antes só a Academia abria. O lugar original é sempre o primeiro item, e as áreas novas vêm depois.
+- **Foto de cada área:** ao passar pela lista, o canto direito do mapa mostra a foto da área destacada.
 - **Personagens nas áreas novas:** os da série e os alunos comuns visitam as áreas em horários fixos, e você pode conversar e duelar com eles ali.
 - **Colisão nos objetos:** paredes, portas, móveis e árvores bloqueiam a passagem.
 - **Salas originais:** continuam iguais, com um pouco menos de gente em alguns horários, porque parte dos alunos está passeando.
 
-As áreas novas **não têm eventos próprios**, e os personagens usam nelas as mesmas falas do resto do jogo. O mapa usa a foto do lugar de origem, e os nomes aparecem em português em qualquer idioma do jogo.
+As áreas novas **não têm eventos próprios**, e os personagens usam nelas as mesmas falas do resto do jogo. A foto de cada área é a mesma em qualquer horário. Os nomes aparecem em português em qualquer idioma do jogo.
 
 ## Lista de áreas
 
@@ -102,7 +103,10 @@ A rotina original continua: o Zane ainda passa a noite no farol, por exemplo. As
 | Tamanho das 104 áreas (arquivo, modelo e texturas) | Dentro do maior mapa original |
 | Rotina de cada personagem nos 73 horários do dia, no código do jogo rodado fora do emulador | Funcionou; todos ficam em lugares onde dá para andar |
 | Ícones dos personagens no mapa | Funcionou no mesmo tipo de teste |
-| Visitar as áreas no PCSX2 | Funcionou nas sete das capturas acima; as outras ainda não foram conferidas nesta versão |
+| Foto de cada área na lista do mapa, no código do jogo rodado fora do emulador | Funcionou nas 104; nos lugares originais, a foto é a mesma de antes |
+| Listras e falhas no chão, com o mesmo arredondamento de profundidade do jogo | 5 pontos com falha somando as 104 áreas (eram 97 mil) |
+| Fotos, chão e plantas desta versão, no PCSX2 | Ainda não testado |
+| Visitar as áreas no PCSX2 | Funcionou nas áreas já visitadas, em uma versão anterior; faltam as demais |
 | Colisão e personagens nas áreas, no PCSX2 | Ainda não testado |
 | Conversar e duelar dentro de uma área nova | Ainda não testado |
 | Salvar e carregar dentro de uma área nova | Ainda não testado |
@@ -152,7 +156,7 @@ Abra a ISO no PCSX2 e carregue o seu save pelo menu do jogo. **Não use savestat
 
 1. Saia de uma sala para abrir o mapa da Academia.
 2. Escolha um lugar e confirme. A lista dele abre.
-3. Desça na lista: ela mostra 8 itens por vez e rola para mostrar o resto.
+3. Desça na lista: ela mostra 8 itens por vez e rola para mostrar o resto. A foto no canto acompanha o item destacado.
 4. Os ícones dos personagens mostram quem está em cada lugar e em cada área da lista.
 5. Escolha a área e confirme. Para voltar ao mapa, ande até a passagem clara na borda direita do cenário.
 
@@ -168,6 +172,7 @@ Abra a ISO no PCSX2 e carregue o seu save pelo menu do jogo. **Não use savestat
 | "Esta ISO ja tem o mod" | Para trocar uma versão antiga do mod pela nova, remova antes (veja [Como remover](#como-remover)) ou parta da ISO original |
 | Não há ninguém na área | Volte em outro horário (veja [Quem vai aonde](#quem-vai-aonde)) |
 | Os personagens ainda não aparecem nas áreas novas | A rotina é relida quando o horário muda. Passe o tempo ou vá para o dia seguinte |
+| A foto do lugar aparece por um instante antes da foto da área | É o tempo de leitura do disco |
 | O mapa continua como antes | Você abriu um savestate antigo. Inicie o jogo pelo disco |
 | "Outro mod foi aplicado depois deste" | Remova primeiro o último mod que você aplicou |
 | Um item da lista está cinza | O jogo fecha aquele lugar em certos momentos da história. As áreas novas continuam abertas |
@@ -187,6 +192,7 @@ python aplicar_mod.py --remover "C:\Jogos\Tag Force.iso"
 | Arquivo | O que é |
 |---|---|
 | [`Arquivos/remendos.json`](Arquivos/remendos.json) | Trechos trocados no jogo e a lista de áreas |
+| [`Arquivos/fotos`](Arquivos/fotos) | A foto de cada área, gerada a partir dos modelos do mod |
 | [`Arquivos/ferramentas/aplicar_mod.py`](Arquivos/ferramentas/aplicar_mod.py) | Aplica e remove o mod |
 | [`Arquivos/ferramentas/areas.py`](Arquivos/ferramentas/areas.py) | As 104 áreas, uma função para cada |
 | [`Arquivos/ferramentas/kit.py`](Arquivos/ferramentas/kit.py) | Kit de montagem: paredes, móveis, água, luz e grade de passos |
@@ -199,9 +205,10 @@ python aplicar_mod.py --remover "C:\Jogos\Tag Force.iso"
 <summary>Como funciona por dentro</summary>
 
 - **Nenhum arquivo do jogo vem no mod.** Na instalação, o kit desenha as texturas novas, lê da sua ISO as poucas peças que ainda vêm do jogo e monta as 104 áreas.
-- As áreas e as rotinas (cerca de 113 MB) ficam no fim da ISO, em arquivos `xa00.ehp` a `xa67.ehp`. Nada do disco original muda de lugar.
+- As fotos, as áreas e as rotinas (cerca de 115 MB) ficam no fim da ISO, em arquivos `xa00.ehp` a `xa67.ehp`. Nada do disco original muda de lugar.
 - Cada área tem um modelo 3D, com a luz pintada nos vértices como nos mapas do jogo, e uma grade que diz onde dá para andar.
 - O jogo procura arquivos em um índice fixo dentro do executável. O mod acrescenta uma segunda procura para os nomes novos e lê essas áreas direto pelo setor, porque elas não aparecem nas pastas do disco.
+- O mapa original tem uma folha única com as fotos dos lugares. Para as áreas novas, o mod lê a foto do disco quando o item é destacado e a mostra na mesma moldura. Se faltar memória ou a leitura falhar, fica a foto do lugar.
 - O jogo guarda o dia de cada personagem em uma tabela de horários. O mod copia essa tabela da sua ISO, acrescenta as visitas e aponta o jogo para a cópia. As falas e o duelo vêm de outro horário do mesmo personagem.
 - As áreas usam os números de sala 0x40 a 0xA7, que o jogo não usa. O código novo ocupa funções e textos de teste que sobraram no disco.
 

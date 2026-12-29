@@ -10,11 +10,27 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 TEX = {}
 
 
-def tex(nome, w, h, mundo=1., cores=256):
+def tex(nome, w, h, mundo=1., cores=256, desenho=None):
+    """w, h: tamanho gravado. O jogo so le direito lados que sao potencia de dois; com qualquer outro a imagem
+    sai embaralhada. desenho = tamanho em que a figura e desenhada, quando a proporcao dela e outra."""
+    assert w & (w - 1) == 0 == h & (h - 1), (nome, w, h)
+
     def f(fn):
-        TEX[nome] = (fn, w, h, mundo if isinstance(mundo, tuple) else (mundo, mundo), cores)
+        g = fn if desenho is None else lambda a, b: redimensionar(fn(*desenho), a, b)
+        TEX[nome] = (g, w, h, mundo if isinstance(mundo, tuple) else (mundo, mundo), cores)
         return fn
     return f
+
+
+def redimensionar(x, w, h):
+    """muda o tamanho sem trazer para a borda a cor do que e transparente"""
+    a = x[..., 3:] if x.shape[2] == 4 else np.ones(x.shape[:2] + (1,))
+    f = lambda c: np.asarray(Image.fromarray(c.astype('f4'), 'F').resize((w, h), Image.Resampling.BICUBIC), float)
+    k = np.stack([f(x[..., i] * a[..., 0]) for i in range(3)], 2)
+    c = np.stack([f(x[..., i]) for i in range(3)], 2)
+    b = f(a[..., 0])[..., None]
+    r = np.where(b > .02, k / np.maximum(b, .02), c)
+    return np.clip(np.concatenate([r, b], 2) if x.shape[2] == 4 else r, 0, 1)
 
 
 # ---------------------------------------------------------------- ferramentas
@@ -1667,7 +1683,7 @@ def _(w, h):
     return r
 
 
-@tex('verso_carta', 64, 96, 1., 32)
+@tex('verso_carta', 64, 128, 1., 32, desenho=(64, 96))
 def _(w, h):
     t = Tela(w, h, '6b3a1a')
     t.ret(0, 0, w, h, None, 3, '2c1408', 2)
@@ -1693,7 +1709,7 @@ def carta(w, h, quadro, ceu_, sem):
     return t.fim()[..., :3]
 
 
-@tex('cartas', 256, 96, (2, .75), 16)
+@tex('cartas', 256, 64, (2, .75), 16, desenho=(256, 96))
 def _(w, h):
     """quatro cartas inventadas, lado a lado"""
     return np.concatenate([carta(64, 96, q, c, i) for i, (q, c) in enumerate((('d8953a', '7fc0e8'), ('c8a868', 'e8a27f'), ('3f9a7e', 'cfe8b0'), ('9a5aa0', 'e8d27f')))], 1)
@@ -1848,7 +1864,7 @@ def arvore_folha(t, w, h, sem, cs, esc=1.):
     return limpa(t, cs[2])
 
 
-@tex('arvore_a', 160, 192, 1., 64)
+@tex('arvore_a', 128, 256, 1., 64, desenho=(160, 192))
 def _(w, h):
     return arvore_folha(Tela(w, h, k=3), w, h, 31, VERDE)
 
@@ -1903,7 +1919,7 @@ def _(w, h):
     return limpa(t, '1f4d2a')
 
 
-@tex('moita', 128, 80, 1., 64)
+@tex('moita', 128, 64, 1., 64, desenho=(128, 80))
 def _(w, h):
     t = Tela(w, h, k=3)
     massa(t, [(64, 46, 31, 0), (32, 54, 23, 6), (97, 53, 24, 6), (48, 38, 21, 12), (82, 38, 22, 12), (64, 56, 22, 22), (18, 64, 13, 12), (111, 64, 13, 12)], 1500, np.random.RandomState(26), VERDE, (4.4, 7.5), .42)
@@ -1932,7 +1948,7 @@ def _(w, h):
     return limpa(t, '2e6322')
 
 
-@tex('samambaia', 128, 80, 1., 16)
+@tex('samambaia', 128, 64, 1., 16, desenho=(128, 80))
 def _(w, h):
     """samambaia em leque"""
     t = Tela(w, h, k=3)
@@ -2132,7 +2148,7 @@ def _(w, h):
     return r
 
 
-@tex('hera', 128, 192, 1., 16)
+@tex('hera', 128, 128, 1., 16, desenho=(128, 192))
 def _(w, h):
     """trepadeira que desce da beira: cheia em cima, em ramos soltos embaixo; fecha nos lados"""
     t = Tela(w, h, k=3)
@@ -2481,15 +2497,24 @@ def imagem(nome):
 
 def gim(nome):
     """grava como as texturas do jogo: indexada, 256 ou 16 cores"""
-    r = imagem(nome)
+    return gravar_gim(imagem(nome), TEX[nome][4], nome in NATURAL)
+
+
+def foto_gim(im):
+    """a foto que aparece no canto do mapa: 128x128, com um ponto de folga em volta para o filtro nao puxar a borda oposta"""
+    x = np.asarray(im.convert('RGB').resize((126, 126), Image.Resampling.LANCZOS))
+    x = np.pad(x, ((1, 1), (1, 1), (0, 0)), 'edge')
+    return gravar_gim(np.dstack([x, np.full((128, 128), 127, 'u1')]), 256, True)
+
+
+def gravar_gim(r, n, natural=False):
     h, w = r.shape[:2]
-    n = TEX[nome][4]
     q4 = n <= 16
     k = 16 if q4 else 256
     if r[..., 3].min() == 127:
         im = Image.fromarray(r[..., :3])
         p = im.quantize(min(n, 256), Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-        if nome in NATURAL:      # poucas cores em pedra e terra fazem curvas de nivel; o pontilhado tira
+        if natural:      # poucas cores em pedra e terra fazem curvas de nivel; o pontilhado tira
             p = im.quantize(palette=p, dither=Image.Dither.FLOYDSTEINBERG)
         pal = np.array(p.getpalette()[:n * 3], 'u1').reshape(-1, 3)
         pal = np.c_[pal, np.full(len(pal), 127, 'u1')]
@@ -2504,6 +2529,9 @@ def gim(nome):
         pal[pal[:, 3] < 14, 3] = 0
     P = np.zeros((k, 4), 'u1')
     P[:len(pal)] = pal
+    if not q4:       # o jogo guarda as paletas de 256 na ordem do PS2: em cada 32 cores, a 2a e a 3a oitava trocadas
+        i = np.arange(256)
+        P = P[i & ~0x18 | (i & 8) << 1 | (i & 16) >> 1]
     d = (idx[:, ::2] | idx[:, 1::2] << 4).astype('u1').tobytes() if q4 else idx.astype('u1').tobytes()
 
     def bloco(tipo, fmt, bw, bh, bits, lin, alt, dados):

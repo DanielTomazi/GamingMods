@@ -135,11 +135,18 @@ def aplicar(iso):
         import areas
         import rotinas
         from kit import Acervo
+        from PIL import Image
+        from texturas import foto_gim
     except ImportError as e:
         raise Erro('Falta o numpy ou o Pillow. Rode: python -m pip install numpy pillow  (%s)' % e)
     J, pos, base = conferir(iso)
     if [a['nome'] for a in areas.AREAS] != J['areas']:
         raise Erro('areas.py e remendos.json nao combinam. Baixe os dois de novo.')
+    # as fotos do canto do mapa: fotos/000-nome.jpg, na ordem das areas
+    pasta = os.path.join(AQUI, '..', 'fotos')
+    fotos = sorted(n for n in os.listdir(pasta) if n.endswith('.jpg')) if os.path.isdir(pasta) else []
+    if [n[:3] for n in fotos] != ['%03d' % i for i in range(len(areas.AREAS))]:
+        raise Erro('A pasta fotos esta incompleta. Baixe a pasta Arquivos inteira.')
     # 1. monta tudo na memoria antes de encostar na ISO
     with open(iso, 'rb') as f:
         arqs = arquivos_da_iso(f)
@@ -164,6 +171,13 @@ def aplicar(iso):
     passos = []
     lba += 1
     tab = b''
+    for n in fotos:                            # o jogo procura as fotos logo antes da primeira area
+        with Image.open(os.path.join(pasta, n)) as im:
+            d = foto_gim(im)
+        if len(d) > J['tabela']['setores_foto'] * SETOR:
+            raise Erro('Foto grande demais: ' + n)
+        corpo.append(d + bytes(J['tabela']['setores_foto'] * SETOR - len(d)))
+        lba += J['tabela']['setores_foto']
     for i, a in enumerate(areas.AREAS):
         print('\rmontando as areas: %d de %d' % (i + 1, len(areas.AREAS)), end='', flush=True)
         c = a['fn'](ac)
@@ -222,13 +236,13 @@ def aplicar(iso):
             f.write(volume)
             f.truncate(tam)
         raise
-    print('%d areas e rotinas novas, %.0f MB no fim da ISO' % (len(areas.AREAS), len(corpo) / 1e6))
+    print('%d areas com foto no mapa e rotinas novas, %.0f MB no fim da ISO' % (len(areas.AREAS), len(corpo) / 1e6))
 
 
 def desfazer(iso):
     J, pos, base = conferir(iso, 'mod')
     with open(iso, 'r+b') as f:
-        ini = struct.unpack('<I', ler_tabela(J['tabela'], f)[:4])[0] - 1
+        ini = struct.unpack('<I', ler_tabela(J['tabela'], f)[:4])[0] - 1 - J['tabela']['n'] * J['tabela']['setores_foto']
         f.seek(ini * SETOR)
         m = f.read(SETOR)
         if m[:16] != MARCA or struct.unpack_from('<Q', m, 16)[0] != ini * SETOR:

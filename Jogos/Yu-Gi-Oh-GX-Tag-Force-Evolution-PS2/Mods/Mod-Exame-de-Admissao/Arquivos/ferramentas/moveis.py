@@ -193,3 +193,26 @@ def arranjo(c, x, y, z, e=.8):
         c.placa('folhagem', x, y - .04, z, e * 1.1, e * .95, (.95, 1, .95), uv=(q, 0, 1 - q, 1))
     for a, b, t in ((-.24, .0, .8), (.24, .0, .8), (0, .16, .92)):
         c.florada(x + (a + .08) * e, z + (-a + .08) * e, y - .05 + b * e, t * e, sombra=False)
+
+
+def guarda_roupa(c, x, z, w, h, roupas, tex='madeira_escura', cor=BR, p=.46):
+    """guarda-roupa aberto, de frente para +z: uniformes no cabideiro, gavetas embaixo e cornija.
+    roupas: (textura do jogo, recorte da textura, meio, largura, altura, cor)"""
+    k = np.array(cor, float)
+    e, g = .06, .46
+
+    def cx(a, b, y, l, d, t, f=1.):
+        c.caixa(x + a, z + b, l, d, t, tex, y=y, cor=k * f, bloq=False, sombra=False)
+    cx(0, 0, 0, w, p, .08, .8)
+    c.caixa(x, z, w, p - .01, g - .08, tex, 'gaveta', y=.08, cor=k, uv=(0, 0, 2, 1), bloq=False, sombra=False)
+    for a in (0, w - e):
+        cx(a, 0, g, e, p, h - g, .95)
+    cx(-.04, 0, h, w + .08, p + .05, .09, 1.05)
+    c.filete(x - .04, z, w + .08, p + .05, h + .093, tex, k)
+    c.quad(tex, (x + e, g, z + .04), (x + w - e, g, z + .04), (x + w - e, h, z + .04), (x + e, h, z + .04), (0, 0, 1), (0, 0, 1, 1), k * .5)
+    c.caixa(x + e, z + p * .42, w - 2 * e, .035, .04, 'ouro', y=h - .14, bloq=False, sombra=False)
+    for i, (t, uv, m, l, a, q) in enumerate(roupas):
+        X, Y, Z = x + w * m, h - .13, z + p * (.55 + .16 * i)
+        c.quad(t, (X - l / 2, Y - a, Z), (X + l / 2, Y - a, Z), (X + l / 2, Y, Z), (X - l / 2, Y, Z), (0, 0, 1), uv, q, 'c')
+    c.bloq(x, z, x + w, z + p)
+    c.somb(x, z, x + w, z + p)

@@ -1,7 +1,7 @@
 """Os quartos do jogador no Ra e no Obelisco.
 
 O jogo guarda no programa onde ficam a cama (passos 1 a 6 da linha 4), o computador (passos 3 e 4 da linha 6)
-e a porta (coluna 12, linhas 5 e 6). Os quartos novos respeitam esses pontos; o resto e livre."""
+e a porta (coluna 12, linhas 5 e 6). O guarda-roupa, que o mod acrescenta, fica nos passos 8 e 9 das linhas 1 e 2. Os quartos novos respeitam esses pontos; o resto e livre."""
 import numpy as np
 
 from kit import Cena
@@ -26,7 +26,9 @@ def quarto_ra(ac):
     # estudos
     formulas(c, 'x', 2.55, 4.05, 1.45, 2.55, (.55, .4, .2)); c.faixa('x', 'madeira', 1.34, .05, 2.5, 4.1, prof=.22)
     c.janela('z', 1.65, 1.25, 1.7, 1.25, marco='madeira', cort=(1.1, .85, .35))
-    c.estante(4., .03, 'z', 1.7, 2.25, .42)
+    jaqueta = (.27, .47, .67, 1)
+    guarda_roupa(c, 3.93, .03, 1.02, 2.25, (('02_07_seihuku_white', jaqueta, .28, .56, .74, (1.5, 1.12, .3)), ('02_07_seihuku_white', jaqueta, .64, .56, .74, (1.4, 1.4, 1.4))), 'madeira')
+    c.estante(5.02, .03, 'z', .85, 2.25, .42)
     criado(c, 3.3, .1, .5, .45, .52, 'madeira')
     estandarte(c, 'x', 1.1, 1.45, .7, 1.45, AMAR)
     relogio(c, 'z', 3.3, 2.2, .46)
@@ -72,8 +74,9 @@ def quarto_obelisco(ac):
     micro(c, .2, 3.02, .69); abajur(c, .32, 2.66, .69); livrinhos(c, .22, 3.8, .69, 4)
     c.cadeira(.86, 3.12, 2, 'madeira_escura', almofada=(.2, .35, .95))
     c.quadro('x', 'tela', 3.3, 1.55, 1.7, .95, .1, lum=True, moldura='ouro')
-    # estante de livros e vitrine de trofeus
-    c.estante(3.75, .03, 'z', 1.35, 2.5, .44, mad='madeira_escura', cor=M)
+    # guarda-roupa com os casacos do dormitorio e trofeu
+    casaco = (.1, 0, .84, 1)
+    guarda_roupa(c, 3.75, .03, 1.35, 2.4, (('02_07_seihuku_white', casaco, .64, .85, 1.3, (1.4, 1.4, 1.4)), ('02_07_seihuku_blue', casaco, .32, .85, 1.3, (1.5, 1.6, 1.9))), 'madeira_escura', M)
     c.cil(5.5, .5, .24, .8, 'ouro', 'marmore_branco', n=14)
     for r, y, h, q in ((.15, .86, .05, .15), (.045, .91, .18, .045), (.07, 1.09, .24, .22)):
         c.cil(5.5, .5, r, h, None, 'ouro', y=y, r2=q, n=12, bloq=False, sombra=False)
@@ -98,4 +101,5 @@ def quarto_obelisco(ac):
 
 QUARTOS = {1: quarto_ra, 2: quarto_obelisco}
 # passos que tem de estar livres: cama, computador, porta, visitas e onde o jogador acorda e entra
-LIVRES = [(4, x) for x in range(2, 7)] + [(6, 3), (6, 4), (5, 12), (6, 12), (6, 11), (5, 5), (3, 7), (7, 8), (5, 7)]
+LIVRES = [(4, x) for x in range(2, 7)] + [(6, 3), (6, 4), (5, 12), (6, 12), (6, 11), (5, 5), (3, 7), (7, 8), (5, 7),
+          (2, 8), (2, 9)]             # os dois ultimos: em frente ao guarda-roupa

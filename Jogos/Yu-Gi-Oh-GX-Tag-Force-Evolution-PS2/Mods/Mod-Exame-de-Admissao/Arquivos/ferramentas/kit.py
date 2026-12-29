@@ -158,12 +158,13 @@ class Acervo:
                 struct.pack_into('<I', m, 0x18, 7)
                 m[0x28:0x2c] = bytes((7, 0x38, 0xFF, 7))
             elif tipo == 'p':
-                # como as faixas pintadas do campo do jogo: sobre o chao, junto dos opacos
-                struct.pack_into('<I', m, 0x18, 0xB)
+                # como as faixas pintadas do campo do jogo: sobre o chao, junto dos opacos. O 0x10 nao grava a
+                # profundidade: sem ele a beirada transparente de uma mancha apaga, em listras, a trilha por baixo
+                struct.pack_into('<I', m, 0x18, 0x1B)
                 m[0x2c:0x30] = bytes((0, 2, 3, 0))
             elif tipo in 'tashf':
                 struct.pack_into('<I', m, 0, 1)
-                struct.pack_into('<I', m, 0x18, 0xB)
+                struct.pack_into('<I', m, 0x18, 0xB if tipo == 't' else 0x1B)
                 m[0x2c:0x30] = bytes((0, 2, 10 if tipo in 'ah' else 3, 0))
                 # as cores fixas da mistura: sem elas o fundo e multiplicado por zero e a luz sai preta
                 m[0x30:0x38] = b'\xff\xff\xff\0' * 2 if tipo in 'ah' else bytes(8)
@@ -195,6 +196,23 @@ def _dist(x, z, P):
     d = b - a
     t = np.clip(((p - a) * d).sum(1) / ((d * d).sum(1) + 1e-9), 0, 1)
     return float(np.sqrt((((a + d * t[:, None]) - p) ** 2).sum(1)).min())
+
+
+def _cruza(A, B, f=.02):
+    """algum triangulo de A passa por cima de um de B? encostar pela beirada nao conta"""
+    A, B = np.asarray(A, float), np.asarray(B, float)
+    i, j = np.nonzero(((np.minimum(A.max(1)[:, None], B.max(1)[None]) - np.maximum(A.min(1)[:, None], B.min(1)[None])) > f).all(2))
+    if not len(i):
+        return False
+    a, b = A[i], B[j]
+    livre = np.zeros(len(i), bool)
+    for p in (a, b):
+        for k in range(3):
+            d = p[:, (k + 1) % 3] - p[:, k]
+            n = np.stack([-d[:, 1], d[:, 0]], 1) / (np.linalg.norm(d, axis=1)[:, None] + 1e-9)
+            x, y = (a * n[:, None]).sum(2), (b * n[:, None]).sum(2)
+            livre |= np.minimum(x.max(1), y.max(1)) - np.maximum(x.min(1), y.min(1)) < f
+    return bool((~livre).any())
 
 
 _ESF = {}
@@ -270,6 +288,7 @@ class Cena:
         s.canto = ''         # paredes que escurecem o chao junto delas
         s.pisos, s.trilhas = [], []
         s.solidos, s.fechada = [], False
+        s.postos, s.separada, s.placas = [], False, []
 
     # ---- grade de passos
     def _faixa(s, x0, z0, x1, z1, folga=0.):
@@ -311,6 +330,7 @@ class Cena:
 
     def _pos(s, k, T, solido=True):
         s.g.setdefault(k, []).append(T)
+        s.postos.append((k, T))
         if solido and k[0] in 'ocmt':
             s.solidos.append(T[:, :, :3])
 
@@ -1205,6 +1225,11 @@ class Cena:
         u = np.array([0, 1., 0]) if pe else np.array([-1, 2, -1]) / 6 ** .5
         c, k = math.cos(giro), math.sin(giro)
         p = np.array([x, y, z], float)
+        if tipo == 'c' and pe:       # duas copas na mesma distancia da camera se misturam em listras
+            while any(abs(x + z - a) < .028 and abs(x - z - b) < (w + v) * .7 for a, b, v in s.placas):
+                x, z = x + .015, z + .015
+            s.placas.append((x + z, x - z, w))
+            p = np.array([x, y, z], float)
         if pe:
             p = p + u * h / 2
         Q = []
@@ -1516,8 +1541,48 @@ class Cena:
             s.arvore(x, z, y, e * .95, t, (1, 1, 1), bloq)
 
     # ---- fechamento
+    PASSO = .012         # menos que isso, duas superficies empatam na profundidade do jogo e saem listradas
+
+    def separar(s):
+        """afasta as superficies planas que caem umas sobre as outras quase na mesma altura, na ordem em que foram
+        postas: vale para o chao e para o que fica encostado nas paredes"""
+        if s.separada:
+            return 0
+        s.separada, mexeu = True, 0
+        for e in (1, 0, 2):
+            o = [i for i in range(3) if i != e]
+            L = []
+            for n, (k, T) in enumerate(s.postos):
+                if k[0] not in 'ocpsaht' or not len(T):
+                    continue
+                q = T[:, :, e]
+                if np.ptp(q) > 1e-6 or T[0, 0, 5 + e] < .9:
+                    continue
+                P = T[:, :, o]
+                lo, hi = P.min((0, 1)), P.max((0, 1))
+                if (hi - lo).min() < .02:
+                    continue
+                # quadrilatero inteiro: basta a caixa; o resto compara triangulo a triangulo
+                area = np.abs((P[:, 1, 0] - P[:, 0, 0]) * (P[:, 2, 1] - P[:, 0, 1]) - (P[:, 1, 1] - P[:, 0, 1]) * (P[:, 2, 0] - P[:, 0, 0])).sum() / 2
+                caixa = area > .995 * (hi - lo).prod()
+                L.append([float(q[0, 0]), n, k[0], T, lo, hi, np.array([[lo, (hi[0], lo[1]), hi], [lo, hi, (lo[0], hi[1])]]) if caixa else P])
+            L.sort(key=lambda u: (u[2] not in 'oc', u[0], u[1]))     # luz e sombra depois do que e solido
+            feitos = []
+            for u in L:
+                y = alvo = u[0]
+                sob = s.PASSO if u[2] in 'saht' else 1e-9
+                for v in feitos:
+                    if v[2] in 'oc' and -sob < y - v[0] < .1 and v[7] + s.PASSO > alvo + 1e-9 and (np.minimum(u[5], v[5]) - np.maximum(u[4], v[4])).min() > .03 and _cruza(u[6], v[6]):
+                        alvo = v[7] + s.PASSO
+                if alvo > y:
+                    u[3][:, :, e] = alvo
+                    mexeu += 1
+                feitos.append(u + [alvo])
+        return mexeu
+
     def montar(s):
         """lista de grupos do modelo e a grade"""
+        s.separar()
         G = []
         mapa = {}
         # as pedras soltas usam a pedra pequena; com paredao na cena, aproveitam a grande
@@ -1525,7 +1590,9 @@ class Cena:
             for k in [k for k in s.g if k[1] == 'rocha_p']:
                 s.g.setdefault((k[0], 'rocha', k[2]), []).extend(s.g.pop(k))
         ordem = {'p': .5, 's': 1, 'c': 2, 't': 3, 'a': 4, 'f': 4.5, 'h': 5}
-        for (tipo, tex, x), L in sorted(s.g.items(), key=lambda q: ordem.get(q[0][0], 0)):
+        # as manchas do chao se cobrem por ordem de desenho: a mais baixa primeiro
+        baixo = lambda q: min(float(T[:, :, 1].min()) for T in q[1]) if q[0][0] == 'p' else 0
+        for (tipo, tex, x), L in sorted(s.g.items(), key=lambda q: (ordem.get(q[0][0], 0), baixo(q))):
             T = np.concatenate(L)
             T[:, :, 0] += s.ox
             T[:, :, 2] += s.oz

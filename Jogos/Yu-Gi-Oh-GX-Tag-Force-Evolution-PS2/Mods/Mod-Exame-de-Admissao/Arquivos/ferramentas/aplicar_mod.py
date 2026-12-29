@@ -145,17 +145,18 @@ def criar(f, arqs, J):
         c = '/UMD/FIELD/SC_%s.EHP;1' % v.upper()
         d = inteiro(c)
         g = imagem(d, 'sd_play_%s.gim' % v)
-        for dorm, aluno, cor in ((RA, 'misaw', u.AMARELO), (OBELISCO, 'mjm_b', u.AZUL)):
-            x = u.folha(u.ler(g)[0], u.ler(imagem(d, 'sd_%s_%s.gim' % (aluno, v)))[0], cor)
-            versoes[c, dorm] = trocar(d, 'sd_play_%s.gim' % v, u.gravar(g, x))
+        # RA: o uniforme do proprio jogador, que serve ao Slifer e ao Ra. OBELISCO: o casaco comprido
+        for dorm, aluno in ((RA, None), (OBELISCO, u.ler(imagem(d, 'sd_mjm_b_%s.gim' % v))[0])):
+            x, rec, _ = u.quadros(u.ler(g)[0], aluno)
+            versoes[c, dorm] = trocar(d, 'sd_play_%s.gim' % v, u.gravar_tinta(g, x, rec))
     for c in J['trocas']['arquivos']:
         if (c, RA) in versoes:
             continue
         d = inteiro(c)
         g = imagem(d, 'mdl_bup01.gim')
         for dorm in (RA, OBELISCO):
-            versoes[c, dorm] = trocar(d, 'mdl_bup01.gim', u.folha_retratos(g, dorm))
-    # o retrato pequeno do duelo: as cores 2 e 3 do bone, que so o duelo em grupo usa
+            versoes[c, dorm] = trocar(d, 'mdl_bup01.gim', u.folha_retratos(g, dorm == OBELISCO))
+    # o retrato pequeno do duelo fica no lugar das cores 2 e 3 do bone, que so o duelo em grupo usa
     pac = arqs[RETRATOS][0] * SETOR
     cab = ler(f, pac, 1 << 16)
     o, t = dentro(cab, 'cutin_player01.ehp')
@@ -164,7 +165,7 @@ def criar(f, arqs, J):
     direto = []
     for dorm, nome in ((RA, 'mini_bu_049.gim'), (OBELISCO, 'mini_bu_050.gim')):
         a, t = dentro(pl, nome)
-        d = u.mini(rosto, dorm)
+        d = u.mini(rosto, dorm == OBELISCO)
         if len(d) != t:
             raise Erro('O retrato %s saiu com o tamanho errado.' % nome)
         direto.append((pac + o + a, d))
