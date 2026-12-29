@@ -1,0 +1,10 @@
+[
+ {
+  "arquivo": "/BIN/EU/SHOP.BIN;1",
+  "offset": 39132,
+  "endereco": "0x94d5dc",
+  "original": "3886050c2d204002",
+  "novo": "0200022400000000",
+  "nota": "estado de cada pack na loja: sempre \"a venda\""
+ }
+]

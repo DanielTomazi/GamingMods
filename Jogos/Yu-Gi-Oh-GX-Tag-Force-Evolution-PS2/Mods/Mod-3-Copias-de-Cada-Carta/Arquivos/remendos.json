@@ -1,0 +1,50 @@
+[
+ {
+  "arquivo": "/SLES_550.17;1",
+  "offset": 394768,
+  "endereco": "0x160190",
+  "original": "c0ffbd273000bfff2000b27f1000b17fffff92303600113c2d2040020000b07f74d4050c58ca31262d8040000a0000522d100000fcd7050c2d20400204004050801010002d100000030000100000000021102202581542240300405401004290020000102d1000007f0042303000bfdf2000b27b1000b17b0000b07b0800e0034000bd27000000000000000000000000",
+  "novo": "e0ffbd270000bfffffff843074d4050c0800a4ff100040101000a2fffcd7050c0800a4df0b0040141000a3df801803003600023c21104300b1df42907f0042300300412804002010000000000200001003000224000002240000bfdf0800e0032000bd270000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "nota": "quantas copias voce tem: devolve no minimo 3 para toda carta que existe e nao e ficha"
+ },
+ {
+  "arquivo": "/SLES_550.17;1",
+  "offset": 399120,
+  "endereco": "0x161290",
+  "original": "74d4050c",
+  "novo": "6480050c",
+  "nota": "montagem do baralho: usa a funcao acima"
+ },
+ {
+  "arquivo": "/SLES_550.17;1",
+  "offset": 399132,
+  "endereco": "0x16129c",
+  "original": "0a0000522d100000",
+  "novo": "0e00001000000000",
+  "nota": "pula a conta antiga"
+ },
+ {
+  "arquivo": "/SLES_550.17;1",
+  "offset": 399792,
+  "endereco": "0x161530",
+  "original": "74d4050c",
+  "novo": "6480050c",
+  "nota": "editor de baralho: usa a funcao acima"
+ },
+ {
+  "arquivo": "/SLES_550.17;1",
+  "offset": 399804,
+  "endereco": "0x16153c",
+  "original": "0a0000522d100000",
+  "novo": "0e00001000000000",
+  "nota": "pula a conta antiga"
+ },
+ {
+  "arquivo": "/BIN/EU/STORY.BIN;1",
+  "offset": 58308,
+  "endereco": "0x1626bc4",
+  "original": "6480050c",
+  "novo": "3881050c",
+  "nota": "um evento da historia pergunta se voce tem a carta: passa a perguntar se ela ja foi vista"
+ }
+]
